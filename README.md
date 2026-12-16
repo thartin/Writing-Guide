@@ -1,6 +1,8 @@
 # formal-humanizer
 
-This repository holds formal-humanizer, a Claude skill that rewrites AI-sounding drafts into natural, slightly formal prose. It combines the standard humanizer patterns with six house style rules that cover sentence length, sentence openings, negation, register, compound sentences and enumerations.
+This repository holds formal-humanizer, a Claude skill that rewrites AI-sounding drafts into natural, slightly formal prose. It combines the standard humanizer patterns with seven house style rules that cover sentence length, sentence openings, negation, register, compound sentences, enumerations and the way cause is expressed.
+
+The patterns follow Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), which a scheduled task rereads every week. `COVERAGE.md` maps each heading of that article to the part of `SKILL.md` that handles it and records the revision last checked.
 
 ## Install in Claude Code
 
