@@ -1,8 +1,10 @@
 # Coverage of Wikipedia's "Signs of AI writing"
 
-This file maps every heading of [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) subpage to the part of `SKILL.md` that handles it. The weekly check compares the live article with this list and updates both files when a heading or a listed sign changes.
+This file maps every heading of [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages to the part of `SKILL.md` that handles it. The weekly check compares the live article with this list and updates both files when a heading or a listed sign changes.
 
-Last checked: 2026-12-16. Article revision of 16 December 2026, 07:45 UTC; Style subpage revision of 15 November 2026, 20:45 UTC.
+Last checked: 2026-12-16. Article revision of 16 December 2026, 07:45 UTC; Style subpage revision of 15 November 2026, 20:45 UTC; Markup subpage revision of 10 December 2026, 12:09 UTC.
+
+Notes for the next check: the main article's raw text contains a line "== Before creating a real Wikipedia page ==" inside a quoted example under Collaborative communication; it is part of the example, not a section. The Examples subpages hold sample drafts only and are not mapped.
 
 ## Main article
 
@@ -31,7 +33,7 @@ Last checked: 2026-12-16. Article revision of 16 December 2026, 07:45 UTC; Style
 | Phrasal templates and placeholder text; date and URL placeholders | 27 |
 | Editing instructions and annotations in HTML comments | 29 |
 | Markup irregularities | 28 |
-| Broken external links; invalid DOIs and ISBNs; DOIs to unrelated articles; book citations without pages; incorrect use of references; utm_source=; unused named references | 30 |
+| Broken external links; invalid DOIs and ISBNs; DOIs to unrelated articles; book citations without pages; incorrect use of references; utm_source= (and its "Links to searches" list); unused named references | 30 |
 | Comment-specific indicators | 31 |
 | Edit summaries: canned assurances; "preserved/retained/avoided"; citation emphasis; parameter names; reference to AfC review | 32, 25 |
 | Pronounced shift in writing style | When not to act (writer, not text) |
@@ -64,3 +66,27 @@ Last checked: 2026-12-16. Article revision of 16 December 2026, 07:45 UTC; Style
 | Emoji as formatting | 20 |
 | Unusual use of tables | 34, 28 |
 | Curly quotation marks and apostrophes | 21 |
+
+## Markup subpage
+
+Linked from the main article's "Markup irregularities" section. The subpage's own link to "Wikitext wrapped in Markdown code blocks from chatbots" (fence labels such as wiki, wikitext and mediawiki, an id after the label, a lone trailing fence) is folded into section 28.
+
+| Subpage heading | SKILL.md |
+| --- | --- |
+| Use of Markdown (and why Markdown alone is weak) | 28, When not to act |
+| Misuse of asterisks | 28, 19 |
+| Misuse of number signs | 28 |
+| Unusual link formatting | 28 |
+| Thematic breaks between sections | 28 |
+| Broken wikitext | 28 |
+| Omission of colon-letter strings | 36 |
+| Entire articles wrapped in nowiki tags | 28 |
+| Internal formatting and reference markup bugs | 28 |
+| ChatGPT: contentReference, oaicite/oai_citation, +1, turn0search0, attributableIndex | 28 |
+| Gemini: [cite: 1], [span_1](start_span), HTML mark tags; Unusual text highlighting | 28 |
+| Grok: grok_card, grok_render_citation_card_json | 28 |
+| DeepSeek: lenticular brackets, dagger symbols | 28 |
+| Perplexity: attached_file, ppl-ai-file-upload | 28, 30 |
+| Unclassified: :::writing | 28 |
+| Non-existent or out-of-place categories | 28, 36, When not to act |
+| Non-existent templates | 28 |

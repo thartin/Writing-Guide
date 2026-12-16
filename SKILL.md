@@ -150,7 +150,7 @@ A language model writes whatever is most likely to come next, so by default it m
 
 Word habits change with every model release. The structural habits above persist, so they lead the list below.
 
-Every sentence you keep must add something the reader did not already have, from earlier in the text or from the conversation around it. A tell is stronger the less often a careful writer would make it on purpose. The patterns in sections A to F are numbered strongest first. Sections 1 to 5 justify an edit on one sighting, and so do sections 27 to 30 in section G, which collects signs added later. A pattern marked *weak alone* needs company from other tells in the same passage before you act.
+Every sentence you keep must add something the reader did not already have, from earlier in the text or from the conversation around it. A tell is stronger the less often a careful writer would make it on purpose. The patterns in sections A to F are numbered strongest first. Sections 1 to 5 justify an edit on one sighting, and so do sections 27 to 30 and 36 in section G, which collects signs added later. A pattern marked *weak alone* needs company from other tells in the same passage before you act.
 
 ## How to work
 
@@ -174,10 +174,11 @@ grep -n "—\|–\| -- " "$F"                                                   
 grep -o ", and " "$F" | wc -l                                                      # ", and" splices (H5): review each one
 grep -noiE "\b(first|second|third|fourth|fifth|firstly|secondly|thirdly|finally|lastly)\b|\(([0-9]+|[ivx]+|[a-h])\)|\b(two|three|four|five) (reasons|points|ways|factors|issues|steps|things|considerations)\b" "$F"   # enumerations (H6): review each one
 grep -noiE "\b(because|since|as a result of)\b|(^|[.!?] )As [a-z]+" "$F"            # causal connectors (H7): look for one connector taking over or a fixed rotation
-grep -noiE "utm_source=|referrer=grok|oaicite|contentReference|turn[0-9]+search|INSERT_[A-Z_]+|\b20[0-9]{2}-xx-xx\b|\[(insert|name|date|company|source|url)[^]]*\]" "$F"   # chatbot residue and placeholders (sections 27, 28 and 30)
+grep -noiE 'utm_source=|referrer=grok|oaicite|oai_citation|contentReference|attributableIndex|turn[0-9]+(search|news|file|image)[0-9]+|\[cite: ?[0-9]|\[span_[0-9]+\]|(start|end)_span|</?mark>|grok-card|grok_render|【[0-9]+†|\[(attached_file|web):[0-9]+\]|ppl-ai-file-upload|:::writing|writing\{variant=|^```|<nowiki>|INSERT_[A-Z_]+|\b20[0-9]{2}-xx-xx\b|\[(insert|name|date|company|source|url)[^]]*\]' "$F"   # chatbot residue and placeholders (sections 27, 28 and 30)
+grep -noE '\b[A-Z][A-Za-z]*\+[0-9]|\[\[Category [a-z]|\{\{DEFAULTSORT,|\bWP\b[^:]' "$F"   # source counts and words dropped after a colon (sections 28 and 36): review each one
 ```
 
-Fix every hit except matches inside quotations, names, titles or URLs. For enumeration hits (H6), also leave ordinals used as plain adjectives, such as "the first chapter" or "the second half," and numbering that marks a real sequence. Also list the sentences of eight words or fewer and confirm that each one carries a distinct point (H1). Judge causal connectors (H7) by paragraph rather than hit by hit, and remove every tracking parameter, citation artifact and placeholder that the last check finds.
+Fix every hit except matches inside quotations, names, titles or URLs. For enumeration hits (H6), also leave ordinals used as plain adjectives, such as "the first chapter" or "the second half," and numbering that marks a real sequence. Also list the sentences of eight words or fewer and confirm that each one carries a distinct point (H1). Judge causal connectors (H7) by paragraph rather than hit by hit. Remove every tracking parameter, citation artifact and placeholder that the residue check finds, and review each hit of the last check, which also matches ordinary sums such as "N+1."
 
 ### Voice
 
@@ -557,7 +558,7 @@ Remove these outright.
 
 ## G. Other signs from Wikipedia's list
 
-These come from parts of the article that sections A to F did not cover. Sections 27 to 30 are close to proof on one sighting, because only a chatbot or a careless paste produces them, so act on them at once.
+These come from parts of the article and its subpages that sections A to F did not cover. Sections 27 to 30 and section 36 are close to proof on one sighting, because only a chatbot or a careless paste produces them, so act on them at once, apart from the weaker cases that sections 28 and 30 mark.
 
 ### 27. Placeholders left in
 
@@ -567,9 +568,24 @@ These come from parts of the article that sections A to F did not cover. Section
 
 ### 28. Markup from the wrong format
 
-**Watch for:** Markdown in a target that does not render it (asterisks for bold, # headings, --- dividers, [text](url) links, code fences around the whole text, sometimes labeled "wikitext"); Markdown tables inside another table format; chatbot citation residue such as contentReference[oaicite:1], turn0search0 or a ↩ beside a footnote; references to templates, categories or styles that do not exist in the target.
+**Watch for:** Markdown in a target that does not render it (asterisks for bold, # or ## headings, a --- or ---- divider between every section, [text](url) links or a bracketed URL followed by the same URL in parentheses, code fences around the whole text labeled "wiki," "wikitext" or "mediawiki," sometimes with an id, or a lone closing fence left at the end); Markdown tables inside another table format; a whole text wrapped in nowiki tags or similar escaping; garbled template code, such as a date string repeated inside a category name; references to templates, template parameters, categories or styles that do not exist in the target, including ones deleted or renamed after a model's training.
 
-**Problem:** The text was copied out of a chat window and kept the chat's formatting or its internal citation markers. Convert the formatting to the target format and delete the residue.
+Watch also for citation residue, which differs by tool:
+
+- ChatGPT: contentReference[oaicite:1], oai_citation, citeturn0search0 and related strings for news, files and images (turn0news0, turn1file0, turn0image0), often wrapped in invisible private-use characters; a JSON block containing "attributableIndex"; a site name followed by a source count, such as "Wikipedia+1" or "Microsoft Learn+3"; bare numbers stuck to the ends of sentences where links used to be.
+- Gemini: [cite: 17] or [cite: 2, 6] markers, [span_1](start_span) and [span_1](end_span) pairs, and HTML mark tags that highlight a phrase.
+- Grok: grok-card tags and grok_render_citation_card_json.
+- DeepSeek: lenticular brackets with a dagger, such as 【85†L261-269】.
+- Perplexity: [attached_file:1] and [web:1] at the ends of sentences.
+- Unattributed: the :::writing{variant="document" id="12345"} wrapper (also with "standard" or "chat_message," or translated into another language) and the closing ::: that pairs with it; a ↩ beside a footnote.
+
+**Problem:** The text was copied out of a chat window and kept the chat's formatting or its internal citation markers. Convert the formatting to the target format and delete the residue; where a marker stood for a source, tell the user which claim lost its citation instead of supplying one you have not checked. The tool markers, the code fences and a nowiki wrap around the whole text are close to proof on one sighting. Markdown by itself is weaker evidence, because many people and writing apps use it, so convert it whatever its origin but count it as a tell only when it appears with the target's own markup or with other residue. Check a category or template against the target before removing it, because people also use renamed or misspelled ones.
+
+**Before:**
+> The museum reopened in March 2024 after a two-year renovation [cite: 4], with the textile collection moving into the new wing【12†L40-L46】.
+
+**After:**
+> The museum reopened in March 2024 after a two-year renovation, with the textile collection moving into the new wing. (Tell the user that both claims need their sources restored.)
 
 ### 29. Notes to the writer or the reviewer
 
@@ -579,7 +595,7 @@ These come from parts of the article that sections A to F did not cover. Section
 
 ### 30. Citation and link tells
 
-**Watch for:** tracking parameters such as utm_source=chatgpt.com, utm_source=openai, utm_source=copilot.com or referrer=grok.com; links that do not resolve; ISBNs with invalid check digits, and DOIs that do not resolve or that point to an unrelated paper; book citations without page numbers, or with pages that do not support the claim; references defined but never cited, or cited but never defined; access dates that are older than the text.
+**Watch for:** tracking parameters such as utm_source=chatgpt.com, utm_source=openai, utm_source=copilot.com or referrer=grok.com; links that do not resolve; ISBNs with invalid check digits, and DOIs that do not resolve or that point to an unrelated paper; book citations without page numbers, or with pages that do not support the claim; references defined but never cited, or cited but never defined; access dates that are older than the text; citations to a chatbot's own file storage, such as URLs containing ppl-ai-file-upload.
 
 **Problem:** Chatbots fabricate or mangle references, and the tracking parameters show which tool found the link. Strip every tracking parameter. Check what you can, never replace a bad reference with one you have not verified, and list for the user each reference you could not confirm. A single dead link is *weak alone*, because real links break over time.
 
@@ -621,6 +637,18 @@ These come from parts of the article that sections A to F did not cover. Section
 
 **Problem:** The text assumes a setting that the subject does not share, such as Western institutions, holidays or units, or it fills in a less documented language, place or community with details that read as invented. State the context that the sources give and flag details you cannot confirm. *Weak alone.*
 
+### 36. Words dropped after a colon
+
+**Watch for:** link, category, sort-key or title text in which a colon and the word after it have disappeared, such as "Category people" for "Category:Living people," "{{DEFAULTSORT, John}}" for "{{DEFAULTSORT:Doe, John}}," a draft title that has lost its first word, or a bare "WP" where a policy shortcut such as "WP:NPOV" belongs.
+
+**Problem:** When chatbot output is copied, a colon and the letters right after it sometimes vanish, although numbers after a colon come through intact. Because the damage removes real words instead of only breaking the markup, people rarely make this error, so act on one sighting. Restore the missing word from the source or from the user's other material. When you cannot tell what the word was, flag the item for the user rather than guess.
+
+**Before:**
+> The guide cites WP for its sourcing rule and files the finished page under Category people, following the outline that the editor approved.
+
+**After:**
+> Following the outline that the editor approved, the guide cites WP:V for its sourcing rule and files the finished page under Category:Living people.
+
 ### Restore what human writers do
 
 The article also lists constructions that people use more often than models, which avoid them in pursuit of a "formal, neutral" tone. Where the meaning allows, prefer them:
@@ -639,10 +667,10 @@ Leave a watched phrase alone inside a quotation, a title, a proper name, or a pa
 
 Keep the details that carry the writer's voice unless they hurt the meaning: a specific, unusual detail; mixed feelings and unresolved tension; dated, era-bound references; a first-person choice the writer can explain; a genuine aside or self-correction.
 
-Some features do not indicate AI writing at all, so do not change text on their account alone: perfect grammar; a mix of casual and formal registers; bland or "robotic" prose; formal or academic vocabulary outside the listed words; a single transition word at the start of a sentence (section 12 and H6 cover density and chains); missing citations; and stray markup errors of the kind that editors and translation tools produce. Other signs in the article describe the writer rather than the text, such as a sudden change in someone's style, a burst of rapid edits, or the habits of a particular model. This skill does not act on them, although a sample of the writer's work from before November 30, 2022 is the best guide to their own voice.
+Some features do not indicate AI writing at all, so do not change text on their account alone: perfect grammar; a mix of casual and formal registers; bland or "robotic" prose; formal or academic vocabulary outside the listed words; a single transition word at the start of a sentence (section 12 and H6 cover density and chains); missing citations; stray markup errors of the kind that editors and translation tools produce; and, on their own, Markdown or a renamed or misspelled category or template (convert or fix these under section 28, but do not count them as evidence). Other signs in the article describe the writer rather than the text, such as a sudden change in someone's style, a burst of rapid edits, or the habits of a particular model. This skill does not act on them, although a sample of the writer's work from before November 30, 2022 is the best guide to their own voice.
 
 ## Source
 
-Sections A to G come from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) subpage, maintained by WikiProject AI Cleanup. Sections A to F first reached this skill by way of the built-in humanizer skill; section G and the additions to A to F come from a review of the article's revision of 16 December 2026, 07:45 UTC. Rules H1 to H6 come from the user's own edits and instructions, and H7 comes from the user's instruction of December 16, 2026.
+Sections A to G come from Wikipedia's ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages, maintained by WikiProject AI Cleanup. Sections A to F first reached this skill by way of the built-in humanizer skill; section G and the additions to A to F come from a review of the article's revision of 16 December 2026, 07:45 UTC. The tool-specific residue in section 28 and all of section 36 come from the Markup subpage's revision of 10 December 2026, 12:09 UTC. Rules H1 to H6 come from the user's own edits and instructions, and H7 comes from the user's instruction of December 16, 2026.
 
-Last checked against Wikipedia: 2026-12-16 (article revision of 16 December 2026, 07:45 UTC; Style subpage revision of 15 November 2026, 20:45 UTC).
+Last checked against Wikipedia: 2026-12-16 (article revision of 16 December 2026, 07:45 UTC; Style subpage revision of 15 November 2026, 20:45 UTC; Markup subpage revision of 10 December 2026, 12:09 UTC).
